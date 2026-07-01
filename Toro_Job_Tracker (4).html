@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toro Enterprises — Revenue Deferral Register</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#F0EDE8;min-height:100vh;padding:24px 16px;color:#1A1A1A}
+.page{max-width:900px;margin:0 auto}
+
+.header{background:#1A1A1A;border-radius:12px 12px 0 0;overflow:hidden}
+.header-inner{display:flex;align-items:stretch}
+.logo-box{background:#fff;padding:14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:130px}
+.logo-main{font-size:28px;font-weight:900;color:#C8102E;font-style:italic;font-family:Georgia,serif;letter-spacing:-1px;line-height:1}
+.logo-bar{background:#1A1A1A;color:#fff;font-size:7px;letter-spacing:2px;font-weight:700;padding:3px 6px;margin-top:3px;text-align:center}
+.header-text{padding:18px 24px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.header-eyebrow{font-size:10px;font-weight:700;color:#D9A0A8;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.header-title{font-size:22px;font-weight:700;color:#fff;font-family:Georgia,serif;letter-spacing:0.5px}
+.header-sub{font-size:12px;color:#D9A0A8;margin-top:3px}
+.red-rule{height:4px;background:#C8102E}
+
+.stats-row{display:flex;gap:0;background:#fff;border-left:1px solid #E0DDD8;border-right:1px solid #E0DDD8}
+.stat{flex:1;padding:16px 20px;border-right:1px solid #E0DDD8}
+.stat:last-child{border-right:none}
+.stat-label{font-size:10px;font-weight:700;color:#888;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.stat-value{font-size:24px;font-weight:700;font-family:Georgia,serif}
+.stat-value.red{color:#C8102E}
+
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E0DDD8}
+thead{background:#1A1A1A}
+thead th{color:#fff;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:11px 14px;text-align:left}
+thead th.r{text-align:right}
+tbody tr{border-bottom:1px solid #EDEBE7;transition:background .12s}
+tbody tr:nth-child(even){background:#FAF7F0}
+tbody tr:hover{background:#FFF0F0}
+td{padding:10px 14px;font-size:13px;vertical-align:middle}
+td.r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+tfoot td{background:#1A1A1A;color:#fff;font-size:13px;font-weight:700;padding:12px 14px;border-top:3px solid #C8102E}
+tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
+
+.job-btn{background:#C8102E;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:12px;font-family:Arial,Helvetica,sans-serif;cursor:pointer;padding:5px 11px;letter-spacing:.3px;transition:background .15s,transform .1s;display:inline-block}
+.job-btn:hover{background:#8E0B20;transform:scale(1.04)}
+.job-btn:active{transform:scale(0.97)}
+.detail-chip{display:inline-block;background:#FFF0F0;color:#C8102E;border:1px solid #F5C4C4;border-radius:20px;font-size:10px;font-weight:700;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.pm-chip{display:inline-block;background:#F0EDE8;border:1px solid #D8D5D0;border-radius:20px;font-size:11px;font-weight:700;color:#555;padding:2px 9px}
+.badge{display:inline-block;border-radius:20px;font-size:11px;font-weight:700;padding:3px 9px}
+.badge-flag{background:#FFF2CC;color:#7A5500;border:1px solid #F0D870}
+.badge-std{background:#F0EDE8;color:#777;border:1px solid #D8D5D0}
+.note-text{font-size:12px;color:#666}
+
+/* Modal */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.modal-header{background:#1A1A1A;padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;z-index:10;border-radius:12px 12px 0 0}
+.modal-header-left{}
+.modal-job{font-size:18px;font-weight:700;color:#fff;font-family:Georgia,serif}
+.modal-meta{font-size:12px;color:#D9A0A8;margin-top:3px}
+.modal-close{background:none;border:none;color:#aaa;font-size:24px;cursor:pointer;line-height:1;padding:0;margin-left:12px;flex-shrink:0}
+.modal-close:hover{color:#fff}
+.modal-rule{height:3px;background:#C8102E}
+.modal-body{padding:20px 22px}
+.section-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#888;margin-bottom:10px}
+
+.line-item{background:#FAF7F0;border:1px solid #E8E4DE;border-radius:8px;padding:13px 14px;margin-bottom:8px;position:relative}
+.li-desc{font-size:14px;font-weight:700;color:#1A1A1A;margin-bottom:5px}
+.li-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.li-amount{font-size:15px;font-weight:700;color:#C8102E;font-family:Georgia,serif}
+.li-date{font-size:11px;color:#888}
+.li-pm{font-size:11px;font-weight:700;background:#1A1A1A;color:#fff;border-radius:20px;padding:2px 8px}
+.li-reason{font-size:12px;color:#555;background:#fff;border-left:3px solid #C8102E;padding:7px 10px;border-radius:0 4px 4px 0;margin-top:6px;line-height:1.5}
+.li-delete{position:absolute;top:10px;right:10px;background:none;border:none;color:#ccc;cursor:pointer;font-size:18px;line-height:1;padding:2px 5px;border-radius:4px}
+.li-delete:hover{background:#FFF0F0;color:#C8102E}
+.empty-state{text-align:center;padding:28px 20px;color:#aaa;font-size:13px;border:2px dashed #E0DDD8;border-radius:8px;margin-bottom:16px}
+.empty-icon{font-size:28px;margin-bottom:8px}
+
+.lock-bar{display:flex;align-items:center;gap:10px;background:#FAF7F0;border:1px solid #E0DDD8;border-radius:8px;padding:11px 14px;margin-bottom:12px}
+.lock-bar input{flex:1;padding:7px 10px;font-size:13px;font-family:Arial,Helvetica,sans-serif;border:1px solid #D0CCC8;border-radius:6px;outline:none}
+.lock-bar input:focus{border-color:#C8102E}
+.btn-unlock{background:#1A1A1A;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;font-family:Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}
+.btn-unlock:hover{background:#C8102E}
+.lock-msg{font-size:11px;color:#888}
+.lock-icon{font-size:16px}
+.btn-lock{background:none;border:1px solid #D0CCC8;border-radius:6px;padding:5px 10px;font-size:11px;color:#888;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
+.btn-lock:hover{border-color:#C8102E;color:#C8102E}
+.add-form{background:#F0F7F0;border:1px solid #B8DDB8;border-radius:8px;padding:16px}
+.add-form-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#2D6A2D;margin-bottom:12px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;font-weight:700;color:#444;margin-bottom:4px}
+.field input,.field textarea{width:100%;padding:9px 11px;font-size:13px;font-family:Arial,Helvetica,sans-serif;border:1px solid #C8D8C8;border-radius:6px;background:#fff;color:#1A1A1A;outline:none;transition:border .15s}
+.field input:focus,.field textarea:focus{border-color:#C8102E}
+.field textarea{resize:vertical;min-height:64px;line-height:1.5}
+.btn-row{display:flex;gap:8px;justify-content:flex-end}
+.btn-save{background:#C8102E;color:#fff;border:none;border-radius:6px;padding:9px 20px;font-size:13px;font-weight:700;font-family:Arial,Helvetica,sans-serif;cursor:pointer}
+.btn-save:hover{background:#8E0B20}
+.btn-clear{background:#fff;border:1px solid #D0CCC8;border-radius:6px;padding:9px 16px;font-size:13px;color:#666;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
+.btn-clear:hover{background:#F5F2EE}
+.modal-footer{padding:14px 22px;border-top:1px solid #E8E4DE;display:flex;justify-content:space-between;align-items:center;background:#FAF7F0;border-radius:0 0 12px 12px;position:sticky;bottom:0}
+.total-line{font-size:13px;color:#666}
+.total-line strong{color:#C8102E;font-family:Georgia,serif;font-size:15px}
+.btn-done{background:#1A1A1A;color:#fff;border:none;border-radius:6px;padding:9px 20px;font-size:13px;font-weight:700;font-family:Arial,Helvetica,sans-serif;cursor:pointer}
+.btn-done:hover{background:#333}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;font-size:13px;font-weight:600;padding:10px 20px;border-radius:6px;border-left:4px solid #C8102E;opacity:0;transition:opacity .25s;pointer-events:none;z-index:2000;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-box">
+      <div class="logo-main">Toro</div>
+      <div class="logo-bar">ENTERPRISES INC.</div>
+    </div>
+    <div class="header-text">
+      <div class="header-eyebrow">Toro Enterprises Inc.</div>
+      <div class="header-title">Revenue Deferral Register</div>
+      <div class="header-sub" id="hdr-sub">May 2026 · Active job tracking</div>
+    </div>
+  </div>
+  <div class="red-rule"></div>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-label">Total RD Value</div><div class="stat-value red" id="stat-total">$0</div></div>
+  <div class="stat"><div class="stat-label">Open Jobs</div><div class="stat-value" id="stat-jobs">11</div></div>
+
+</div>
+
+<div id="loading-bar" style="display:none;background:#FFF0F0;border:1px solid #F5C4C4;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700;color:#C8102E;text-align:center;margin-bottom:12px;">⏳ Syncing with database...</div>
+<table>
+  <thead>
+    <tr>
+      <th>Job #</th>
+      <th>PM</th>
+      <th class="r">RD Value</th>
+      <th>Status</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+  <tfoot>
+    <tr>
+      <td colspan="2">Total</td>
+      <td class="r" id="tfoot-total">$0</td>
+      <td colspan="2"></td>
+    </tr>
+  </tfoot>
+</table>
+
+</div><!-- /page -->
+
+<!-- Modal -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-job" id="modal-title">Job #12422</div>
+        <div class="modal-meta" id="modal-meta">PM: JP · $20,000</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-rule"></div>
+    <div class="modal-body">
+      <div class="section-label" id="li-section-label">Line items</div>
+      <div id="line-items-list"></div>
+      <div id="lock-section">
+        <div class="lock-bar">
+          <span class="lock-icon">&#128274;</span>
+          <input type="password" id="pw-input" placeholder="Enter password to edit" onkeydown="if(event.key==='Enter')tryUnlock()">
+          <button class="btn-unlock" onclick="tryUnlock()">Unlock</button>
+        </div>
+        <div id="lock-msg" style="padding:0 2px 8px;display:none;color:#C8102E;font-size:12px;font-weight:700">Incorrect password</div>
+      </div>
+      <div id="edit-section" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-size:11px;color:#2D6A2D;font-weight:700;letter-spacing:.5px">&#10003; Editing unlocked</span>
+          <button class="btn-lock" onclick="lockEdit()">&#128274; Lock</button>
+        </div>
+        <div class="add-form">
+          <div class="add-form-title">+ Add line item</div>
+          <div class="field"><label>Description</label><input type="text" id="f-desc" placeholder="e.g. Landscape phase 2 mobilization"></div>
+          <div class="field"><label>Deferred amount ($)</label><input type="number" id="f-amount" placeholder="0" min="0" step="1"></div>
+          <div class="field"><label>Reason / notes</label><textarea id="f-reason" placeholder="Why is this deferred? Include any PM context, client instructions, or status detail."></textarea></div>
+          <div class="btn-row">
+            <button class="btn-clear" onclick="clearForm()">Clear</button>
+            <button class="btn-save" onclick="addLineItem()">Save line item</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="total-line" id="modal-total"></div>
+      <button class="btn-done" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const JOBS = [
+  {id:12422,pm:'JP',val:20000,note:''},
+  {id:13968,pm:'RV',val:5500,note:'Long term — bridge construction'},
+  {id:14173,pm:'BL',val:11000,note:''},
+  {id:14332,pm:'IM',val:46320,note:'Long term landscape maintenance'},
+  {id:14399,pm:'LM',val:23302,note:''},
+  {id:15037,pm:'IM',val:15000,note:'Recognize in June'},
+  {id:15150,pm:'IM',val:75000,note:'Continue RD in June'},
+  {id:15290,pm:'JP',val:125000,note:''},
+  {id:15639,pm:'IM',val:175000,note:'Continue RD in June'},
+  {id:15691,pm:'JP',val:230000,note:''},
+  {id:15940,pm:'MD',val:250000,note:''},
+];
+
+const fmt = v => '$' + Math.round(v).toLocaleString();
+let allData = {};
+let currentJobId = null;
+
+const BASE_URL = 'https://jsonstore.io/2d8ed6f2-5a91-404a-aef7-b5dd498fdc96';
+
+async function saveJob(id){
+  try{
+    await fetch(BASE_URL + '/' + id, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(allData[id] || [])
+    });
+  }catch(e){ console.error('Save failed', e); }
+}
+
+async function loadAll(){
+  showLoading(true);
+  let totalRec = 0;
+  for(const j of JOBS){
+    try{
+      const r = await fetch(BASE_URL + '/' + j.id);
+      const data = await r.json();
+      allData[j.id] = Array.isArray(data.result) ? data.result : [];
+    }catch(e){ allData[j.id] = []; }
+    totalRec += allData[j.id].length;
+  }
+  showLoading(false);
+  renderTable();
+}
+
+function showLoading(on){
+  let el = document.getElementById('loading-bar');
+  if(!el) return;
+  el.style.display = on ? 'block' : 'none';
+}
+
+function renderTable(){
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = JOBS.map(j => {
+    const items = allData[j.id] || [];
+    const chip = items.length ? `<span class="detail-chip">${items.length}</span>` : '';
+    let status, badge;
+    if(j.note.toLowerCase().includes('continue')){ status='Continue RD'; badge='badge-flag'; }
+    else if(j.note.toLowerCase().includes('recognize')){ status='Recognize'; badge='badge-flag'; }
+    else if(j.note.length){ status='Long-term'; badge='badge-flag'; }
+    else { status='Standard'; badge='badge-std'; }
+    return `<tr>
+      <td><button class="job-btn" onclick="openModal(${j.id})">${j.id}</button>${chip}</td>
+      <td><span class="pm-chip">${j.pm}</span></td>
+      <td class="r">${fmt(items.reduce((s,it)=>s+it.amount,0))}</td>
+      <td><span class="badge ${badge}">${status}</span></td>
+      <td class="note-text">${j.note}</td>
+    </tr>`;
+  }).join('');
+  // Recompute totals from line items
+  const grandTotal = JOBS.reduce((s,j)=>{
+    const its = allData[j.id]||[];
+    return s + its.reduce((a,it)=>a+it.amount,0);
+  },0);
+  const tfootEl = document.getElementById('tfoot-total');
+  if(tfootEl) tfootEl.textContent = fmt(grandTotal);
+  document.getElementById('stat-total').textContent = fmt(grandTotal);
+}
+
+function openModal(jobId){
+  currentJobId = jobId;
+  const j = JOBS.find(x=>x.id===jobId);
+  document.getElementById('modal-title').textContent = 'Job #' + j.id;
+  const jobItems = allData[jobId]||[];
+  const jobTotal = jobItems.reduce((s,it)=>s+it.amount,0);
+  document.getElementById('modal-meta').textContent = 'PM: ' + j.pm + '   ·   RD Value: ' + fmt(jobTotal);
+  renderLineItems();
+  document.getElementById('overlay').classList.add('open');
+  restoreUnlockState();
+  if(sessionStorage.getItem('toro_unlocked')==='1') document.getElementById('f-desc').focus();
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  clearForm();
+  renderTable();
+  let total = 0;
+  for(const j of JOBS) total += (allData[j.id]||[]).length;
+}
+
+function overlayClick(e){
+  if(e.target === document.getElementById('overlay')) closeModal();
+}
+
+function renderLineItems(){
+  const isUnlocked = sessionStorage.getItem('toro_unlocked')=='1';
+  const items = allData[currentJobId] || [];
+  const el = document.getElementById('line-items-list');
+  const label = document.getElementById('li-section-label');
+  label.textContent = items.length ? `Line items (${items.length})` : 'Line items';
+  if(!items.length){
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div>No line items yet — add the first one below.</div>`;
+    document.getElementById('modal-total').innerHTML = '';
+    return;
+  }
+  const j = JOBS.find(x=>x.id===currentJobId);
+  el.innerHTML = items.map((it,i)=>{
+    const d = new Date(it.ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    return `<div class="line-item">
+      ${isUnlocked ? `<button class="li-delete" onclick="deleteItem(${i})" title="Remove">×</button>` : ''}
+      <div class="li-desc">${escHtml(it.desc)}</div>
+      <div class="li-row">
+        <span class="li-amount">${fmt(it.amount)}</span>
+        <span class="li-date">${d}</span>
+        <span class="li-pm">${j.pm}</span>
+      </div>
+      ${it.reason ? `<div class="li-reason">${escHtml(it.reason)}</div>` : ''}
+    </div>`;
+  }).join('');
+  const lineTotal = items.reduce((s,it)=>s+it.amount,0);
+  document.getElementById('modal-total').innerHTML = `Total deferred on file: <strong>${fmt(lineTotal)}</strong>`;
+}
+
+async function addLineItem(){
+  const desc = document.getElementById('f-desc').value.trim();
+  const amount = parseFloat(document.getElementById('f-amount').value) || 0;
+  const reason = document.getElementById('f-reason').value.trim();
+  if(!desc){ document.getElementById('f-desc').focus(); showToast('Enter a description first'); return; }
+  if(!allData[currentJobId]) allData[currentJobId] = [];
+  allData[currentJobId].push({desc, amount, reason, ts: Date.now()});
+  await saveJob(currentJobId);
+  clearForm();
+  renderLineItems();
+  showToast('Saved!');
+}
+
+async function deleteItem(idx){
+  if(!confirm('Remove this line item?')) return;
+  allData[currentJobId].splice(idx,1);
+  await saveJob(currentJobId);
+  renderLineItems();
+}
+
+function clearForm(){
+  document.getElementById('f-desc').value='';
+  document.getElementById('f-amount').value='';
+  document.getElementById('f-reason').value='';
+}
+
+function escHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+const PW = 'Toro1234';
+
+function tryUnlock(){
+  const val = document.getElementById('pw-input').value;
+  if(val === PW){
+    sessionStorage.setItem('toro_unlocked','1');
+    document.getElementById('lock-section').style.display='none';
+    document.getElementById('edit-section').style.display='block';
+    document.getElementById('lock-msg').style.display='none';
+    document.getElementById('f-desc').focus();
+    renderLineItems();
+  } else {
+    document.getElementById('lock-msg').style.display='block';
+    document.getElementById('pw-input').value='';
+    document.getElementById('pw-input').focus();
+  }
+}
+
+function lockEdit(){
+  sessionStorage.removeItem('toro_unlocked');
+  document.getElementById('lock-section').style.display='block';
+  document.getElementById('edit-section').style.display='none';
+  document.getElementById('pw-input').value='';
+  renderLineItems();
+}
+
+function restoreUnlockState(){
+  if(sessionStorage.getItem('toro_unlocked')==='1'){
+    document.getElementById('lock-section').style.display='none';
+    document.getElementById('edit-section').style.display='block';
+  }
+}
+
+loadAll();
+</script>
+</body>
+</html>
