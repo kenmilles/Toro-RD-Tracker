@@ -127,7 +127,7 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
 <div class="stats-row">
   <div class="stat"><div class="stat-label">Total RD Value</div><div class="stat-value red" id="stat-total">$0</div></div>
   <div class="stat"><div class="stat-label">Open Jobs</div><div class="stat-value" id="stat-jobs">11</div></div>
-  <div class="stat"><div class="stat-label">Detail Records</div><div class="stat-value" id="stat-records">—</div></div>
+
 </div>
 
 <div id="loading-bar" style="display:none;background:#FFF0F0;border:1px solid #F5C4C4;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700;color:#C8102E;text-align:center;margin-bottom:12px;">⏳ Syncing with database...</div>
@@ -244,7 +244,6 @@ async function loadAll(){
     totalRec += allData[j.id].length;
   }
   showLoading(false);
-  document.getElementById('stat-records').textContent = totalRec || '—';
   renderTable();
 }
 
@@ -301,7 +300,6 @@ function closeModal(){
   renderTable();
   let total = 0;
   for(const j of JOBS) total += (allData[j.id]||[]).length;
-  document.getElementById('stat-records').textContent = total || '—';
 }
 
 function overlayClick(e){
