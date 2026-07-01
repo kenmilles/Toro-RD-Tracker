@@ -7,8 +7,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;background:#F0EDE8;min-height:100vh;padding:24px 16px;color:#1A1A1A}
-.page{max-width:900px;margin:0 auto}
+.page{max-width:960px;margin:0 auto}
 
+/* HEADER */
 .header{background:#1A1A1A;border-radius:12px 12px 0 0;overflow:hidden}
 .header-inner{display:flex;align-items:stretch}
 .logo-box{background:#fff;padding:14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:130px}
@@ -16,18 +17,21 @@ body{font-family:Arial,Helvetica,sans-serif;background:#F0EDE8;min-height:100vh;
 .logo-bar{background:#1A1A1A;color:#fff;font-size:7px;letter-spacing:2px;font-weight:700;padding:3px 6px;margin-top:3px;text-align:center}
 .header-text{padding:18px 24px;flex:1;display:flex;flex-direction:column;justify-content:center}
 .header-eyebrow{font-size:10px;font-weight:700;color:#D9A0A8;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
-.header-title{font-size:22px;font-weight:700;color:#fff;font-family:Georgia,serif;letter-spacing:0.5px}
+.header-title{font-size:22px;font-weight:700;color:#fff;font-family:Georgia,serif}
 .header-sub{font-size:12px;color:#D9A0A8;margin-top:3px}
 .red-rule{height:4px;background:#C8102E}
 
-.stats-row{display:flex;gap:0;background:#fff;border-left:1px solid #E0DDD8;border-right:1px solid #E0DDD8}
+/* STATS */
+.stats-row{display:flex;background:#fff;border-left:1px solid #E0DDD8;border-right:1px solid #E0DDD8}
 .stat{flex:1;padding:16px 20px;border-right:1px solid #E0DDD8}
 .stat:last-child{border-right:none}
 .stat-label{font-size:10px;font-weight:700;color:#888;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
 .stat-value{font-size:24px;font-weight:700;font-family:Georgia,serif}
 .stat-value.red{color:#C8102E}
 
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E0DDD8}
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E0DDD8;min-width:600px}
 thead{background:#1A1A1A}
 thead th{color:#fff;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:11px 14px;text-align:left}
 thead th.r{text-align:right}
@@ -49,12 +53,23 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
 .badge-std{background:#F0EDE8;color:#777;border:1px solid #D8D5D0}
 .note-text{font-size:12px;color:#666}
 
-/* Modal */
+/* ADMIN BAR */
+.admin-bar{background:#fff;border:1px solid #E0DDD8;border-top:none;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-bar input[type=password]{padding:7px 10px;font-size:13px;border:1px solid #D0CCC8;border-radius:6px;outline:none;font-family:Arial,Helvetica,sans-serif;width:200px}
+.admin-bar input[type=password]:focus{border-color:#C8102E}
+.btn-sm{padding:7px 14px;font-size:12px;font-weight:700;border:none;border-radius:6px;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
+.btn-red{background:#C8102E;color:#fff}.btn-red:hover{background:#8E0B20}
+.btn-dark{background:#1A1A1A;color:#fff}.btn-dark:hover{background:#333}
+.btn-ghost{background:#fff;color:#666;border:1px solid #D0CCC8}.btn-ghost:hover{background:#F5F2EE}
+.btn-green{background:#2D6A2D;color:#fff}.btn-green:hover{background:#1A4A1A}
+.admin-status{font-size:12px;font-weight:700;color:#2D6A2D}
+.pw-error{font-size:12px;font-weight:700;color:#C8102E}
+
+/* DETAIL MODAL */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1000;align-items:center;justify-content:center;padding:20px}
 .overlay.open{display:flex}
-.modal{background:#fff;border-radius:12px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
 .modal-header{background:#1A1A1A;padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;z-index:10;border-radius:12px 12px 0 0}
-.modal-header-left{}
 .modal-job{font-size:18px;font-weight:700;color:#fff;font-family:Georgia,serif}
 .modal-meta{font-size:12px;color:#D9A0A8;margin-top:3px}
 .modal-close{background:none;border:none;color:#aaa;font-size:24px;cursor:pointer;line-height:1;padding:0;margin-left:12px;flex-shrink:0}
@@ -62,7 +77,6 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
 .modal-rule{height:3px;background:#C8102E}
 .modal-body{padding:20px 22px}
 .section-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#888;margin-bottom:10px}
-
 .line-item{background:#FAF7F0;border:1px solid #E8E4DE;border-radius:8px;padding:13px 14px;margin-bottom:8px;position:relative}
 .li-desc{font-size:14px;font-weight:700;color:#1A1A1A;margin-bottom:5px}
 .li-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
@@ -73,37 +87,42 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
 .li-delete{position:absolute;top:10px;right:10px;background:none;border:none;color:#ccc;cursor:pointer;font-size:18px;line-height:1;padding:2px 5px;border-radius:4px}
 .li-delete:hover{background:#FFF0F0;color:#C8102E}
 .empty-state{text-align:center;padding:28px 20px;color:#aaa;font-size:13px;border:2px dashed #E0DDD8;border-radius:8px;margin-bottom:16px}
-.empty-icon{font-size:28px;margin-bottom:8px}
-
-.lock-bar{display:flex;align-items:center;gap:10px;background:#FAF7F0;border:1px solid #E0DDD8;border-radius:8px;padding:11px 14px;margin-bottom:12px}
-.lock-bar input{flex:1;padding:7px 10px;font-size:13px;font-family:Arial,Helvetica,sans-serif;border:1px solid #D0CCC8;border-radius:6px;outline:none}
-.lock-bar input:focus{border-color:#C8102E}
-.btn-unlock{background:#1A1A1A;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;font-family:Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}
-.btn-unlock:hover{background:#C8102E}
-.lock-msg{font-size:11px;color:#888}
-.lock-icon{font-size:16px}
-.btn-lock{background:none;border:1px solid #D0CCC8;border-radius:6px;padding:5px 10px;font-size:11px;color:#888;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
-.btn-lock:hover{border-color:#C8102E;color:#C8102E}
 .add-form{background:#F0F7F0;border:1px solid #B8DDB8;border-radius:8px;padding:16px}
 .add-form-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#2D6A2D;margin-bottom:12px}
 .field{margin-bottom:11px}
 .field label{display:block;font-size:12px;font-weight:700;color:#444;margin-bottom:4px}
-.field input,.field textarea{width:100%;padding:9px 11px;font-size:13px;font-family:Arial,Helvetica,sans-serif;border:1px solid #C8D8C8;border-radius:6px;background:#fff;color:#1A1A1A;outline:none;transition:border .15s}
-.field input:focus,.field textarea:focus{border-color:#C8102E}
+.field input,.field textarea,.field select{width:100%;padding:9px 11px;font-size:13px;font-family:Arial,Helvetica,sans-serif;border:1px solid #C8D8C8;border-radius:6px;background:#fff;color:#1A1A1A;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#C8102E}
 .field textarea{resize:vertical;min-height:64px;line-height:1.5}
 .btn-row{display:flex;gap:8px;justify-content:flex-end}
-.btn-save{background:#C8102E;color:#fff;border:none;border-radius:6px;padding:9px 20px;font-size:13px;font-weight:700;font-family:Arial,Helvetica,sans-serif;cursor:pointer}
-.btn-save:hover{background:#8E0B20}
-.btn-clear{background:#fff;border:1px solid #D0CCC8;border-radius:6px;padding:9px 16px;font-size:13px;color:#666;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
-.btn-clear:hover{background:#F5F2EE}
 .modal-footer{padding:14px 22px;border-top:1px solid #E8E4DE;display:flex;justify-content:space-between;align-items:center;background:#FAF7F0;border-radius:0 0 12px 12px;position:sticky;bottom:0}
 .total-line{font-size:13px;color:#666}
 .total-line strong{color:#C8102E;font-family:Georgia,serif;font-size:15px}
-.btn-done{background:#1A1A1A;color:#fff;border:none;border-radius:6px;padding:9px 20px;font-size:13px;font-weight:700;font-family:Arial,Helvetica,sans-serif;cursor:pointer}
-.btn-done:hover{background:#333}
+.lock-bar{display:flex;align-items:center;gap:8px;background:#FAF7F0;border:1px solid #E0DDD8;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.lock-bar input{flex:1;padding:7px 10px;font-size:13px;font-family:Arial,Helvetica,sans-serif;border:1px solid #D0CCC8;border-radius:6px;outline:none}
+.lock-bar input:focus{border-color:#C8102E}
+
+/* ADMIN MODAL */
+.admin-modal{background:#fff;border-radius:12px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.admin-modal-header{background:#1A1A1A;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-radius:12px 12px 0 0;position:sticky;top:0;z-index:10}
+.admin-modal-header .title{font-size:16px;font-weight:700;color:#fff}
+.admin-modal-body{padding:20px 22px}
+.admin-section{margin-bottom:24px}
+.admin-section-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #E0DDD8}
+.job-edit-row{background:#FAF7F0;border:1px solid #E8E4DE;border-radius:8px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:80px 60px 110px 120px 1fr 32px;gap:8px;align-items:center}
+.job-edit-row input,.job-edit-row select{padding:6px 8px;font-size:12px;font-family:Arial,Helvetica,sans-serif;border:1px solid #D0CCC8;border-radius:6px;background:#fff;color:#1A1A1A;outline:none;width:100%}
+.job-edit-row input:focus,.job-edit-row select:focus{border-color:#C8102E}
+.col-label{font-size:10px;font-weight:700;color:#888;letter-spacing:.5px;text-transform:uppercase}
+.job-edit-header{display:grid;grid-template-columns:80px 60px 110px 120px 1fr 32px;gap:8px;padding:0 12px;margin-bottom:4px}
+.del-job-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:18px;padding:2px;border-radius:4px}
+.del-job-btn:hover{background:#FFF0F0;color:#C8102E}
+.add-job-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
+.add-job-row input,.add-job-row select{padding:8px 10px;font-size:12px;font-family:Arial,Helvetica,sans-serif;border:1px solid #D0CCC8;border-radius:6px;background:#fff;color:#1A1A1A;outline:none}
+.add-job-row input:focus,.add-job-row select:focus{border-color:#C8102E}
 
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;font-size:13px;font-weight:600;padding:10px 20px;border-radius:6px;border-left:4px solid #C8102E;opacity:0;transition:opacity .25s;pointer-events:none;z-index:2000;white-space:nowrap}
 .toast.show{opacity:1}
+.sync-bar{display:none;background:#FFF0F0;border:1px solid #F5C4C4;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700;color:#C8102E;text-align:center;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -118,7 +137,7 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
     <div class="header-text">
       <div class="header-eyebrow">Toro Enterprises Inc.</div>
       <div class="header-title">Revenue Deferral Register</div>
-      <div class="header-sub" id="hdr-sub">May 2026 · Active job tracking</div>
+      <div class="header-sub" id="hdr-sub">Loading...</div>
     </div>
   </div>
   <div class="red-rule"></div>
@@ -126,19 +145,28 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
 
 <div class="stats-row">
   <div class="stat"><div class="stat-label">Total RD Value</div><div class="stat-value red" id="stat-total">$0</div></div>
-  <div class="stat"><div class="stat-label">Open Jobs</div><div class="stat-value" id="stat-jobs">11</div></div>
-
+  <div class="stat"><div class="stat-label">Open Jobs</div><div class="stat-value" id="stat-jobs">0</div></div>
 </div>
 
-<div id="loading-bar" style="display:none;background:#FFF0F0;border:1px solid #F5C4C4;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700;color:#C8102E;text-align:center;margin-bottom:12px;">⏳ Syncing with database...</div>
+<div class="admin-bar" id="admin-bar">
+  <span id="admin-locked-ui" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <input type="password" id="admin-pw" placeholder="Password to edit" onkeydown="if(event.key==='Enter')tryAdminUnlock()">
+    <button class="btn-sm btn-red" onclick="tryAdminUnlock()">Unlock</button>
+    <span class="pw-error" id="pw-err" style="display:none">Incorrect password</span>
+  </span>
+  <span id="admin-unlocked-ui" style="display:none;align-items:center;gap:8px;flex-wrap:wrap">
+    <span class="admin-status">✓ Admin unlocked</span>
+    <button class="btn-sm btn-dark" onclick="openAdminModal()">⚙ Manage jobs &amp; month</button>
+    <button class="btn-sm btn-ghost" onclick="lockAdmin()">Lock</button>
+  </span>
+</div>
+
+<div class="sync-bar" id="sync-bar">⏳ Syncing...</div>
+<div class="table-wrap">
 <table>
   <thead>
     <tr>
-      <th>Job #</th>
-      <th>PM</th>
-      <th class="r">RD Value</th>
-      <th>Status</th>
-      <th>Notes</th>
+      <th>Job #</th><th>PM</th><th class="r">RD Value</th><th>Status</th><th>Notes</th>
     </tr>
   </thead>
   <tbody id="tbody"></tbody>
@@ -150,16 +178,17 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
     </tr>
   </tfoot>
 </table>
+</div>
 
 </div><!-- /page -->
 
-<!-- Modal -->
+<!-- DETAIL MODAL -->
 <div class="overlay" id="overlay" onclick="overlayClick(event)">
   <div class="modal" id="modal">
     <div class="modal-header">
-      <div class="modal-header-left">
-        <div class="modal-job" id="modal-title">Job #12422</div>
-        <div class="modal-meta" id="modal-meta">PM: JP · $20,000</div>
+      <div>
+        <div class="modal-job" id="modal-title">Job #</div>
+        <div class="modal-meta" id="modal-meta"></div>
       </div>
       <button class="modal-close" onclick="closeModal()">×</button>
     </div>
@@ -169,32 +198,83 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
       <div id="line-items-list"></div>
       <div id="lock-section">
         <div class="lock-bar">
-          <span class="lock-icon">&#128274;</span>
-          <input type="password" id="pw-input" placeholder="Enter password to edit" onkeydown="if(event.key==='Enter')tryUnlock()">
-          <button class="btn-unlock" onclick="tryUnlock()">Unlock</button>
+          <span>🔒</span>
+          <input type="password" id="pw-input" placeholder="Password to add/edit" onkeydown="if(event.key==='Enter')tryUnlock()">
+          <button class="btn-sm btn-red" onclick="tryUnlock()">Unlock</button>
         </div>
         <div id="lock-msg" style="padding:0 2px 8px;display:none;color:#C8102E;font-size:12px;font-weight:700">Incorrect password</div>
       </div>
       <div id="edit-section" style="display:none">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span style="font-size:11px;color:#2D6A2D;font-weight:700;letter-spacing:.5px">&#10003; Editing unlocked</span>
-          <button class="btn-lock" onclick="lockEdit()">&#128274; Lock</button>
+          <span style="font-size:11px;color:#2D6A2D;font-weight:700">✓ Editing unlocked</span>
+          <button class="btn-sm btn-ghost" style="font-size:11px;padding:4px 10px" onclick="lockEdit()">🔒 Lock</button>
         </div>
         <div class="add-form">
           <div class="add-form-title">+ Add line item</div>
-          <div class="field"><label>Description</label><input type="text" id="f-desc" placeholder="e.g. Landscape phase 2 mobilization"></div>
+          <div class="field"><label>Description</label><input type="text" id="f-desc" placeholder="e.g. Phase 2 mobilization deferred"></div>
           <div class="field"><label>Deferred amount ($)</label><input type="number" id="f-amount" placeholder="0" min="0" step="1"></div>
-          <div class="field"><label>Reason / notes</label><textarea id="f-reason" placeholder="Why is this deferred? Include any PM context, client instructions, or status detail."></textarea></div>
+          <div class="field"><label>Reason / notes</label><textarea id="f-reason" placeholder="Why is this deferred? PM instructions, client status, etc."></textarea></div>
           <div class="btn-row">
-            <button class="btn-clear" onclick="clearForm()">Clear</button>
-            <button class="btn-save" onclick="addLineItem()">Save line item</button>
+            <button class="btn-sm btn-ghost" onclick="clearForm()">Clear</button>
+            <button class="btn-sm btn-red" onclick="addLineItem()">Save line item</button>
           </div>
         </div>
       </div>
     </div>
     <div class="modal-footer">
       <div class="total-line" id="modal-total"></div>
-      <button class="btn-done" onclick="closeModal()">Done</button>
+      <button class="btn-sm btn-dark" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="overlay" id="admin-overlay" onclick="adminOverlayClick(event)">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <div class="title">⚙ Manage Register</div>
+      <button class="modal-close" onclick="closeAdminModal()">×</button>
+    </div>
+    <div class="admin-modal-body">
+
+      <div class="admin-section">
+        <div class="admin-section-title">Month &amp; Period</div>
+        <div class="field"><label>Header text (e.g. "May 2026 · Active job tracking")</label>
+        <input type="text" id="a-month" placeholder="May 2026 · Active job tracking"></div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-section-title">Jobs</div>
+        <div class="job-edit-header">
+          <div class="col-label">Job #</div>
+          <div class="col-label">PM</div>
+          <div class="col-label">Status</div>
+          <div class="col-label">Notes</div>
+          <div class="col-label"></div>
+          <div></div>
+        </div>
+        <div id="job-edit-list"></div>
+        <div style="margin-top:12px">
+          <div class="admin-section-title" style="margin-bottom:8px">Add new job</div>
+          <div class="add-job-row">
+            <input type="text" id="nj-id" placeholder="Job #" style="width:90px">
+            <input type="text" id="nj-pm" placeholder="PM" style="width:60px">
+            <select id="nj-status" style="width:130px">
+              <option value="Standard">Standard</option>
+              <option value="Continue RD">Continue RD</option>
+              <option value="Recognize">Recognize</option>
+              <option value="Long-term">Long-term</option>
+            </select>
+            <input type="text" id="nj-note" placeholder="Notes" style="flex:1;min-width:120px">
+            <button class="btn-sm btn-green" onclick="addNewJob()">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="padding-top:8px">
+        <button class="btn-sm btn-ghost" onclick="closeAdminModal()">Cancel</button>
+        <button class="btn-sm btn-red" onclick="saveAdmin()">Save changes</button>
+      </div>
     </div>
   </div>
 </div>
@@ -202,194 +282,181 @@ tfoot td.r{text-align:right;font-family:Georgia,serif;font-size:15px}
 <div class="toast" id="toast"></div>
 
 <script>
-const JOBS = [
-  {id:12422,pm:'JP',val:20000,note:''},
-  {id:13968,pm:'RV',val:5500,note:'Long term — bridge construction'},
-  {id:14173,pm:'BL',val:11000,note:''},
-  {id:14332,pm:'IM',val:46320,note:'Long term landscape maintenance'},
-  {id:14399,pm:'LM',val:23302,note:''},
-  {id:15037,pm:'IM',val:15000,note:'Recognize in June'},
-  {id:15150,pm:'IM',val:75000,note:'Continue RD in June'},
-  {id:15290,pm:'JP',val:125000,note:''},
-  {id:15639,pm:'IM',val:175000,note:'Continue RD in June'},
-  {id:15691,pm:'JP',val:230000,note:''},
-  {id:15940,pm:'MD',val:250000,note:''},
+const PW = 'Toro1234';
+const BASE_URL = 'https://jsonstore.io/2d8ed6f2-5a91-404a-aef7-b5dd498fdc96';
+
+const DEFAULT_JOBS = [
+  {id:'12422',pm:'JP',status:'Standard',note:''},
+  {id:'13968',pm:'RV',status:'Long-term',note:'Long term — bridge construction'},
+  {id:'14173',pm:'BL',status:'Standard',note:''},
+  {id:'14332',pm:'IM',status:'Long-term',note:'Long term landscape maintenance'},
+  {id:'14399',pm:'LM',status:'Standard',note:''},
+  {id:'15037',pm:'IM',status:'Recognize',note:'Recognize in June'},
+  {id:'15150',pm:'IM',status:'Continue RD',note:'Continue RD in June'},
+  {id:'15290',pm:'JP',status:'Standard',note:''},
+  {id:'15639',pm:'IM',status:'Continue RD',note:'Continue RD in June'},
+  {id:'15691',pm:'JP',status:'Standard',note:''},
+  {id:'15940',pm:'MD',status:'Standard',note:''},
 ];
 
 const fmt = v => '$' + Math.round(v).toLocaleString();
-let allData = {};
+let allData = {};   // line items per job id
+let config = null;  // {month, jobs}
 let currentJobId = null;
+let adminJobs = []; // working copy in admin modal
 
-const BASE_URL = 'https://jsonstore.io/2d8ed6f2-5a91-404a-aef7-b5dd498fdc96';
-
-async function saveJob(id){
+// ── STORAGE ──────────────────────────────────────────────────────────────────
+async function apiGet(key){
   try{
-    await fetch(BASE_URL + '/' + id, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(allData[id] || [])
+    const r = await fetch(BASE_URL+'/'+key);
+    const d = await r.json();
+    return d.result !== undefined ? d.result : null;
+  }catch(e){return null;}
+}
+async function apiSet(key,val){
+  try{
+    await fetch(BASE_URL+'/'+key,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(val)
     });
-  }catch(e){ console.error('Save failed', e); }
+  }catch(e){console.error('save failed',e);}
 }
 
-async function loadAll(){
-  showLoading(true);
-  let totalRec = 0;
-  for(const j of JOBS){
-    try{
-      const r = await fetch(BASE_URL + '/' + j.id);
-      const data = await r.json();
-      allData[j.id] = Array.isArray(data.result) ? data.result : [];
-    }catch(e){ allData[j.id] = []; }
-    totalRec += allData[j.id].length;
+// ── BOOT ─────────────────────────────────────────────────────────────────────
+async function boot(){
+  showSync(true);
+  // load config (month + jobs list)
+  let cfg = await apiGet('config');
+  if(!cfg || !cfg.jobs){
+    cfg = {month:'May 2026 · Active job tracking', jobs: DEFAULT_JOBS};
+    await apiSet('config', cfg);
   }
-  showLoading(false);
+  config = cfg;
+  document.getElementById('hdr-sub').textContent = config.month;
+
+  // load line items for each job
+  for(const j of config.jobs){
+    const items = await apiGet('job_'+j.id);
+    allData[j.id] = Array.isArray(items) ? items : [];
+  }
+  showSync(false);
   renderTable();
 }
 
-function showLoading(on){
-  let el = document.getElementById('loading-bar');
-  if(!el) return;
-  el.style.display = on ? 'block' : 'none';
-}
-
+// ── RENDER ────────────────────────────────────────────────────────────────────
 function renderTable(){
   const tbody = document.getElementById('tbody');
-  tbody.innerHTML = JOBS.map(j => {
-    const items = allData[j.id] || [];
+  let grand = 0;
+  tbody.innerHTML = config.jobs.map(j => {
+    const items = allData[j.id]||[];
+    const jobTotal = items.reduce((s,it)=>s+it.amount,0);
+    grand += jobTotal;
     const chip = items.length ? `<span class="detail-chip">${items.length}</span>` : '';
-    let status, badge;
-    if(j.note.toLowerCase().includes('continue')){ status='Continue RD'; badge='badge-flag'; }
-    else if(j.note.toLowerCase().includes('recognize')){ status='Recognize'; badge='badge-flag'; }
-    else if(j.note.length){ status='Long-term'; badge='badge-flag'; }
-    else { status='Standard'; badge='badge-std'; }
+    const badgeClass = j.status==='Standard' ? 'badge-std' : 'badge-flag';
     return `<tr>
-      <td><button class="job-btn" onclick="openModal(${j.id})">${j.id}</button>${chip}</td>
+      <td><button class="job-btn" onclick="openModal('${j.id}')">${j.id}</button>${chip}</td>
       <td><span class="pm-chip">${j.pm}</span></td>
-      <td class="r">${fmt(items.reduce((s,it)=>s+it.amount,0))}</td>
-      <td><span class="badge ${badge}">${status}</span></td>
-      <td class="note-text">${j.note}</td>
+      <td class="r">${fmt(jobTotal)}</td>
+      <td><span class="badge ${badgeClass}">${j.status}</span></td>
+      <td class="note-text">${j.note||''}</td>
     </tr>`;
   }).join('');
-  // Recompute totals from line items
-  const grandTotal = JOBS.reduce((s,j)=>{
-    const its = allData[j.id]||[];
-    return s + its.reduce((a,it)=>a+it.amount,0);
-  },0);
-  const tfootEl = document.getElementById('tfoot-total');
-  if(tfootEl) tfootEl.textContent = fmt(grandTotal);
-  document.getElementById('stat-total').textContent = fmt(grandTotal);
+  document.getElementById('tfoot-total').textContent = fmt(grand);
+  document.getElementById('stat-total').textContent = fmt(grand);
+  document.getElementById('stat-jobs').textContent = config.jobs.length;
 }
 
+// ── DETAIL MODAL ──────────────────────────────────────────────────────────────
 function openModal(jobId){
   currentJobId = jobId;
-  const j = JOBS.find(x=>x.id===jobId);
-  document.getElementById('modal-title').textContent = 'Job #' + j.id;
-  const jobItems = allData[jobId]||[];
-  const jobTotal = jobItems.reduce((s,it)=>s+it.amount,0);
-  document.getElementById('modal-meta').textContent = 'PM: ' + j.pm + '   ·   RD Value: ' + fmt(jobTotal);
+  const j = config.jobs.find(x=>x.id===jobId);
+  const items = allData[jobId]||[];
+  const jobTotal = items.reduce((s,it)=>s+it.amount,0);
+  document.getElementById('modal-title').textContent = 'Job #'+j.id;
+  document.getElementById('modal-meta').textContent = 'PM: '+j.pm+'   ·   RD Value: '+fmt(jobTotal);
   renderLineItems();
   document.getElementById('overlay').classList.add('open');
   restoreUnlockState();
-  if(sessionStorage.getItem('toro_unlocked')==='1') document.getElementById('f-desc').focus();
 }
-
 function closeModal(){
   document.getElementById('overlay').classList.remove('open');
   clearForm();
+  currentJobId = null;
   renderTable();
-  let total = 0;
-  for(const j of JOBS) total += (allData[j.id]||[]).length;
 }
-
-function overlayClick(e){
-  if(e.target === document.getElementById('overlay')) closeModal();
-}
+function overlayClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
 
 function renderLineItems(){
-  const isUnlocked = sessionStorage.getItem('toro_unlocked')=='1';
-  const items = allData[currentJobId] || [];
+  const items = allData[currentJobId]||[];
+  const j = config.jobs.find(x=>x.id===currentJobId);
   const el = document.getElementById('line-items-list');
-  const label = document.getElementById('li-section-label');
-  label.textContent = items.length ? `Line items (${items.length})` : 'Line items';
+  const isUnlocked = sessionStorage.getItem('toro_unlocked')==='1';
+  document.getElementById('li-section-label').textContent = items.length ? `Line items (${items.length})` : 'Line items';
   if(!items.length){
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div>No line items yet — add the first one below.</div>`;
-    document.getElementById('modal-total').innerHTML = '';
+    el.innerHTML = `<div class="empty-state">📋 No line items yet.</div>`;
+    document.getElementById('modal-total').innerHTML='';
     return;
   }
-  const j = JOBS.find(x=>x.id===currentJobId);
   el.innerHTML = items.map((it,i)=>{
     const d = new Date(it.ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
     return `<div class="line-item">
-      ${isUnlocked ? `<button class="li-delete" onclick="deleteItem(${i})" title="Remove">×</button>` : ''}
-      <div class="li-desc">${escHtml(it.desc)}</div>
+      ${isUnlocked?`<button class="li-delete" onclick="deleteItem(${i})" title="Remove">×</button>`:''}
+      <div class="li-desc">${esc(it.desc)}</div>
       <div class="li-row">
         <span class="li-amount">${fmt(it.amount)}</span>
         <span class="li-date">${d}</span>
         <span class="li-pm">${j.pm}</span>
       </div>
-      ${it.reason ? `<div class="li-reason">${escHtml(it.reason)}</div>` : ''}
+      ${it.reason?`<div class="li-reason">${esc(it.reason)}</div>`:''}
     </div>`;
   }).join('');
-  const lineTotal = items.reduce((s,it)=>s+it.amount,0);
-  document.getElementById('modal-total').innerHTML = `Total deferred on file: <strong>${fmt(lineTotal)}</strong>`;
+  const tot = items.reduce((s,it)=>s+it.amount,0);
+  document.getElementById('modal-total').innerHTML=`Total on file: <strong>${fmt(tot)}</strong>`;
 }
 
 async function addLineItem(){
   const desc = document.getElementById('f-desc').value.trim();
-  const amount = parseFloat(document.getElementById('f-amount').value) || 0;
+  const amount = parseFloat(document.getElementById('f-amount').value)||0;
   const reason = document.getElementById('f-reason').value.trim();
-  if(!desc){ document.getElementById('f-desc').focus(); showToast('Enter a description first'); return; }
-  if(!allData[currentJobId]) allData[currentJobId] = [];
-  allData[currentJobId].push({desc, amount, reason, ts: Date.now()});
-  await saveJob(currentJobId);
+  if(!desc){document.getElementById('f-desc').focus();showToast('Enter a description');return;}
+  if(!allData[currentJobId]) allData[currentJobId]=[];
+  allData[currentJobId].push({desc,amount,reason,ts:Date.now()});
+  showSync(true);
+  await apiSet('job_'+currentJobId, allData[currentJobId]);
+  showSync(false);
   clearForm();
   renderLineItems();
   showToast('Saved!');
 }
 
 async function deleteItem(idx){
-  if(!confirm('Remove this line item?')) return;
+  if(!confirm('Remove this line item?'))return;
   allData[currentJobId].splice(idx,1);
-  await saveJob(currentJobId);
+  showSync(true);
+  await apiSet('job_'+currentJobId, allData[currentJobId]);
+  showSync(false);
   renderLineItems();
 }
 
 function clearForm(){
-  document.getElementById('f-desc').value='';
-  document.getElementById('f-amount').value='';
-  document.getElementById('f-reason').value='';
+  ['f-desc','f-amount','f-reason'].forEach(id=>document.getElementById(id).value='');
 }
 
-function escHtml(s){
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 2200);
-}
-
-const PW = 'Toro1234';
-
+// ── PASSWORD ──────────────────────────────────────────────────────────────────
 function tryUnlock(){
-  const val = document.getElementById('pw-input').value;
-  if(val === PW){
+  if(document.getElementById('pw-input').value===PW){
     sessionStorage.setItem('toro_unlocked','1');
     document.getElementById('lock-section').style.display='none';
     document.getElementById('edit-section').style.display='block';
     document.getElementById('lock-msg').style.display='none';
     document.getElementById('f-desc').focus();
     renderLineItems();
-  } else {
+  }else{
     document.getElementById('lock-msg').style.display='block';
     document.getElementById('pw-input').value='';
-    document.getElementById('pw-input').focus();
   }
 }
-
 function lockEdit(){
   sessionStorage.removeItem('toro_unlocked');
   document.getElementById('lock-section').style.display='block';
@@ -397,15 +464,109 @@ function lockEdit(){
   document.getElementById('pw-input').value='';
   renderLineItems();
 }
-
 function restoreUnlockState(){
   if(sessionStorage.getItem('toro_unlocked')==='1'){
     document.getElementById('lock-section').style.display='none';
     document.getElementById('edit-section').style.display='block';
+  }else{
+    document.getElementById('lock-section').style.display='block';
+    document.getElementById('edit-section').style.display='none';
   }
 }
 
-loadAll();
+// ── ADMIN ─────────────────────────────────────────────────────────────────────
+function tryAdminUnlock(){
+  if(document.getElementById('admin-pw').value===PW){
+    sessionStorage.setItem('toro_admin','1');
+    document.getElementById('admin-locked-ui').style.display='none';
+    document.getElementById('admin-unlocked-ui').style.display='flex';
+    document.getElementById('pw-err').style.display='none';
+    // also unlock detail editing
+    sessionStorage.setItem('toro_unlocked','1');
+  }else{
+    document.getElementById('pw-err').style.display='block';
+    document.getElementById('admin-pw').value='';
+  }
+}
+function lockAdmin(){
+  sessionStorage.removeItem('toro_admin');
+  sessionStorage.removeItem('toro_unlocked');
+  document.getElementById('admin-locked-ui').style.display='flex';
+  document.getElementById('admin-unlocked-ui').style.display='none';
+  document.getElementById('admin-pw').value='';
+}
+
+function openAdminModal(){
+  adminJobs = config.jobs.map(j=>({...j}));
+  document.getElementById('a-month').value = config.month;
+  renderJobEditList();
+  document.getElementById('admin-overlay').classList.add('open');
+}
+function closeAdminModal(){
+  document.getElementById('admin-overlay').classList.remove('open');
+}
+function adminOverlayClick(e){if(e.target===document.getElementById('admin-overlay'))closeAdminModal();}
+
+function renderJobEditList(){
+  const el = document.getElementById('job-edit-list');
+  el.innerHTML = adminJobs.map((j,i)=>`
+    <div class="job-edit-row">
+      <input type="text" value="${esc(j.id)}" onchange="adminJobs[${i}].id=this.value" placeholder="Job #">
+      <input type="text" value="${esc(j.pm)}" onchange="adminJobs[${i}].pm=this.value" placeholder="PM">
+      <select onchange="adminJobs[${i}].status=this.value">
+        ${['Standard','Continue RD','Recognize','Long-term'].map(s=>`<option value="${s}" ${j.status===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <input type="text" value="${esc(j.note||'')}" onchange="adminJobs[${i}].note=this.value" placeholder="Notes">
+      <div></div>
+      <button class="del-job-btn" onclick="removeJob(${i})" title="Remove job">×</button>
+    </div>`).join('');
+}
+
+function removeJob(i){
+  if(!confirm('Remove job #'+adminJobs[i].id+'?'))return;
+  adminJobs.splice(i,1);
+  renderJobEditList();
+}
+
+function addNewJob(){
+  const id = document.getElementById('nj-id').value.trim();
+  const pm = document.getElementById('nj-pm').value.trim();
+  const status = document.getElementById('nj-status').value;
+  const note = document.getElementById('nj-note').value.trim();
+  if(!id||!pm){showToast('Job # and PM required');return;}
+  adminJobs.push({id,pm,status,note});
+  adminJobs.sort((a,b)=>parseInt(a.id)-parseInt(b.id));
+  ['nj-id','nj-pm','nj-note'].forEach(x=>document.getElementById(x).value='');
+  document.getElementById('nj-status').value='Standard';
+  renderJobEditList();
+}
+
+async function saveAdmin(){
+  config.month = document.getElementById('a-month').value.trim() || config.month;
+  config.jobs = adminJobs;
+  // init allData for any new jobs
+  for(const j of config.jobs){
+    if(!allData[j.id]) allData[j.id]=[];
+  }
+  showSync(true);
+  await apiSet('config', config);
+  showSync(false);
+  document.getElementById('hdr-sub').textContent = config.month;
+  closeAdminModal();
+  renderTable();
+  showToast('Register updated!');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function showSync(on){document.getElementById('sync-bar').style.display=on?'block':'none';}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+boot();
 </script>
 </body>
 </html>
